@@ -1,4 +1,3 @@
-
 <?php
 $totalShipments = $conn->query(
     "SELECT COUNT(*) AS total FROM shipments"
