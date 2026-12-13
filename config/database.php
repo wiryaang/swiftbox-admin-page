@@ -1,4 +1,3 @@
-
 <?php
 
 $host = getenv('MYSQLHOST') ?: getenv('DB_HOST') ?: 'localhost';
