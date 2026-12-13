@@ -1,4 +1,3 @@
-
 <?php
 
 // Start the session before sending any output.
