@@ -1,6 +1,7 @@
 
 <?php
 
+// Start the session before sending any output.
 $isSecure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 
 session_set_cookie_params([
@@ -14,27 +15,29 @@ session_set_cookie_params([
 
 session_start();
 
-require_once 'config/database.php';
-require_once 'config/auth.php';
-require_once 'config/csrf.php';
+// Load configuration files.
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config/auth.php';
+require_once __DIR__ . '/config/csrf.php';
 
-require_once 'controllers/AuthController.php';
-require_once 'controllers/ShipmentController.php';
-require_once 'controllers/TrackingController.php';
-require_once 'controllers/DriverController.php';
-require_once 'controllers/DispatchController.php';
-require_once 'controllers/NotificationController.php';
-require_once 'controllers/UserController.php';
-
+// Load controllers.
+require_once __DIR__ . '/controllers/AuthController.php';
+require_once __DIR__ . '/controllers/ShipmentController.php';
+require_once __DIR__ . '/controllers/TrackingController.php';
+require_once __DIR__ . '/controllers/DriverController.php';
+require_once __DIR__ . '/controllers/DispatchController.php';
+require_once __DIR__ . '/controllers/NotificationController.php';
+require_once __DIR__ . '/controllers/UserController.php';
 
 $page = $_GET['page'] ?? 'dashboard';
 
 // Login and logout are accessible without an existing session.
 if ($page !== 'login' && $page !== 'logout') {
     requireLogin();
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $page !== 'login') {
-    verifyCsrfToken();
-}
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && $page !== 'login') {
+        verifyCsrfToken();
+    }
 }
 
 // Only admins can access User Management.
@@ -56,7 +59,6 @@ $authController = new AuthController($conn);
 switch ($page) {
 
     // AUTHENTICATION
-
     case 'login':
         $authController->login();
         break;
@@ -66,13 +68,11 @@ switch ($page) {
         break;
 
     // DASHBOARD
-
     case 'dashboard':
-        require 'views/dashboard/index.php';
+        require __DIR__ . '/views/dashboard/index.php';
         break;
 
     // SHIPMENTS
-
     case 'shipments':
         $controller = new ShipmentController($conn);
         $controller->index();
@@ -104,7 +104,6 @@ switch ($page) {
         break;
 
     // TRACKING
-
     case 'tracking':
         $controller = new TrackingController($conn);
         $controller->index();
@@ -121,7 +120,6 @@ switch ($page) {
         break;
 
     // DRIVERS
-
     case 'drivers':
         $controller = new DriverController($conn);
         $controller->index();
@@ -153,7 +151,6 @@ switch ($page) {
         break;
 
     // DISPATCH
-
     case 'dispatch':
         $controller = new DispatchController($conn);
         $controller->index();
@@ -185,7 +182,6 @@ switch ($page) {
         break;
 
     // NOTIFICATIONS
-
     case 'notifications':
         $controller = new NotificationController($conn);
         $controller->index();
@@ -207,7 +203,6 @@ switch ($page) {
         break;
 
     // USER MANAGEMENT
-
     case 'users':
         $controller = new UserController($conn);
         $controller->index();
@@ -239,6 +234,6 @@ switch ($page) {
         break;
 
     default:
-        require 'views/dashboard/index.php';
+        require __DIR__ . '/views/dashboard/index.php';
         break;
 }
